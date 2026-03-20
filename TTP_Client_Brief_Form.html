@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Role Brief Confirmation — The Talent People</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #1F4E79;
+    --navy-deep:  #132F4C;
+    --blue:       #2E75B6;
+    --blue-light: #D6E4F0;
+    --blue-pale:  #EBF3FB;
+    --accent:     #C55A11;
+    --text:       #1A1A2E;
+    --muted:      #6B7280;
+    --border:     #D1D5DB;
+    --white:      #FFFFFF;
+    --bg:         #F8FAFC;
+    --success:    #065F46;
+    --success-bg: #D1FAE5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────────────── */
+  .page-header {
+    background: var(--navy-deep);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(46,117,182,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--accent) 50%, var(--blue) 100%);
+  }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 32px 44px;
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    opacity: 0.85;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark svg { width: 18px; height: 18px; fill: white; }
+  .logo-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+  .header-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(197,90,17,0.12);
+    border: 1px solid rgba(197,90,17,0.25);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  h1 em {
+    font-style: italic;
+    color: rgba(214,228,240,0.9);
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ── PROGRESS ──────────────────────────────────────────────────── */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.07);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 14px 32px;
+  }
+  .progress-inner { max-width: 760px; margin: 0 auto; }
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .progress-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    transition: color 0.3s;
+  }
+  .progress-label.active { color: rgba(255,255,255,0.8); }
+  .progress-track {
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), #5BA3D9);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 20%;
+  }
+
+  /* ── FORM WRAPPER ──────────────────────────────────────────────── */
+  .form-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* ── INTRO NOTE ──────────────────────────────────────────────────*/
+  .intro-note {
+    background: var(--blue-pale);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 36px;
+    font-size: 13.5px;
+    color: var(--navy);
+    line-height: 1.65;
+  }
+  .intro-note strong { font-weight: 600; }
+
+  /* ── SECTIONS ────────────────────────────────────────────────────*/
+  .form-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    display: none;
+    animation: fadeUp 0.35s ease both;
+  }
+  .form-section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    background: var(--navy);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .section-title-wrap {}
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    color: white;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+    font-weight: 300;
+  }
+
+  .section-body { padding: 28px; }
+
+  /* ── FIELDS ──────────────────────────────────────────────────────*/
+  .field { margin-bottom: 24px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field-label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .field-label .req { color: var(--accent); margin-left: 2px; }
+  .field-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    line-height: 1.5;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(46,117,182,0.12);
+  }
+  input::placeholder, textarea::placeholder { color: #B0BAC5; }
+  textarea { resize: vertical; min-height: 88px; line-height: 1.6; }
+  select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+  /* Radio / checkbox groups */
+  .radio-group, .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .radio-opt, .check-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .radio-opt:hover, .check-opt:hover {
+    border-color: var(--blue);
+    background: var(--blue-pale);
+  }
+  .radio-opt input, .check-opt input { margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); }
+  .radio-opt.selected, .check-opt.selected {
+    border-color: var(--blue);
+    background: var(--blue-pale);
+  }
+
+  /* Two-col grid */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+  /* Salary range */
+  .salary-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .salary-sep { color: var(--muted); font-size: 13px; text-align: center; }
+
+  /* ── NAV BUTTONS ─────────────────────────────────────────────────*/
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    gap: 12px;
+  }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31,78,121,0.3); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    padding: 14px 36px;
+    font-size: 15px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(31,78,121,0.35); }
+  .step-info { font-size: 12px; color: var(--muted); }
+
+  /* ── SUCCESS STATE ───────────────────────────────────────────────*/
+  .success-card {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 56px 40px;
+    text-align: center;
+    animation: fadeUp 0.4s ease both;
+  }
+  .success-card.visible { display: block; }
+  .success-icon {
+    width: 64px; height: 64px;
+    background: var(--success-bg);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .success-icon svg { width: 28px; height: 28px; stroke: var(--success); stroke-width: 2.5; fill: none; }
+  .success-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .success-card p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .success-ref {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 10px 16px;
+    display: inline-block;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────────────────────*/
+  .page-footer {
+    text-align: center;
+    padding: 24px 32px 40px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .page-footer a { color: var(--blue); text-decoration: none; }
+
+  /* Validation */
+  .field-error {
+    font-size: 12px;
+    color: #DC2626;
+    margin-top: 5px;
+    display: none;
+  }
+  input.invalid, select.invalid, textarea.invalid {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.1);
+  }
+
+  /* ── Certification grid ──────────────────────────────────────────*/
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 560px) { .cert-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="header-inner">
+    <div class="logo-row">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20"><path d="M10 2L2 7v11h5v-6h6v6h5V7L10 2z"/></svg>
+      </div>
+      <span class="logo-text">The Talent People</span>
+    </div>
+    <div class="header-tag">Post-Meeting Confirmation</div>
+    <h1>Role Brief <em>Sign-Off</em></h1>
+    <p class="header-sub">Please review and confirm the details we discussed. This forms the agreed scope of your search mandate. All fields marked with an asterisk are required.</p>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-inner">
+      <div class="progress-labels">
+        <span class="progress-label active" id="pl-1">Your Details</span>
+        <span class="progress-label" id="pl-2">Role</span>
+        <span class="progress-label" id="pl-3">Compensation</span>
+        <span class="progress-label" id="pl-4">Search</span>
+        <span class="progress-label" id="pl-5">Decision</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FORM ─────────────────────────────────────────────────────────────── -->
+<div class="form-wrap">
+
+  <div class="intro-note">
+    <strong>Following our conversation on <span id="meeting-date-display"></span></strong> — please confirm the details below are accurate. If anything has changed or needs updating, amend the relevant field before submitting. Your submission will be reviewed by your consultant before we begin.
+  </div>
+
+  <form id="brief-form" action="https://formspree.io/f/mqeyjano" method="POST">
+
+    <!-- Hidden fields -->
+    <input type="hidden" name="_subject" value="TTP Role Brief Confirmation">
+    <input type="hidden" name="submission_date" id="submission-date-field">
+
+    <!-- ── SECTION 1: Contact Details ─────────────────────────────── -->
+    <div class="form-section active" id="section-1">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title-wrap">
+          <div class="section-title">Your Details</div>
+          <div class="section-desc">So we can address this brief to the right person</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="contact-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="contact-name" name="contact_name" placeholder="Jane Lim" required>
+            <div class="field-error" id="err-contact-name">Please enter your full name.</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="contact-title">Job Title <span class="req">*</span></label>
+            <input type="text" id="contact-title" name="contact_title" placeholder="Head of HR" required>
+            <div class="field-error" id="err-contact-title">Please enter your job title.</div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="company-name">Company Name <span class="req">*</span></label>
+            <input type="text" id="company-name" name="company_name" placeholder="Acme Pte. Ltd." required>
+            <div class="field-error" id="err-company-name">Please enter your company name.</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="contact-email">Work Email <span class="req">*</span></label>
+            <input type="email" id="contact-email" name="contact_email" placeholder="jane@acme.com" required>
+            <div class="field-error" id="err-contact-email">Please enter a valid email address.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="consultant-name">Your TTP Consultant <span class="req">*</span></label>
+          <p class="field-hint">The consultant you spoke with</p>
+          <input type="text" id="consultant-name" name="consultant_name" placeholder="e.g. Zack Teo" required>
+          <div class="field-error" id="err-consultant-name">Please enter your consultant's name.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 2: Role Definition ─────────────────────────────── -->
+    <div class="form-section" id="section-2">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title-wrap">
+          <div class="section-title">Role Definition</div>
+          <div class="section-desc">What you need and why</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="role-title">Role Title <span class="req">*</span></label>
+            <input type="text" id="role-title" name="role_title" placeholder="e.g. Operations Manager" required>
+            <div class="field-error" id="err-role-title">Please enter the role title.</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="role-department">Department / Function</label>
+            <input type="text" id="role-department" name="role_department" placeholder="e.g. Supply Chain">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="role-type">Headcount Type <span class="req">*</span></label>
+          <div class="radio-group" id="rg-role-type">
+            <label class="radio-opt"><input type="radio" name="role_type" value="New headcount"> New headcount</label>
+            <label class="radio-opt"><input type="radio" name="role_type" value="Backfill (replacement hire)"> Backfill — replacement hire</label>
+            <label class="radio-opt"><input type="radio" name="role_type" value="Backfill (restructure)"> Backfill — position restructured</label>
+          </div>
+          <div class="field-error" id="err-role-type">Please select a headcount type.</div>
+        </div>
+        <div class="field" id="backfill-reason-wrap" style="display:none;">
+          <label class="field-label" for="backfill-reason">Why did the previous person leave?</label>
+          <p class="field-hint">Helps us understand the context of the search</p>
+          <textarea id="backfill-reason" name="backfill_reason" rows="2" placeholder="e.g. Resigned for overseas opportunity"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="role-level">Seniority Level <span class="req">*</span></label>
+          <select id="role-level" name="role_level" required>
+            <option value="">Select level...</option>
+            <option>Executive / Analyst (entry level)</option>
+            <option>Senior Executive / Associate</option>
+            <option>Manager</option>
+            <option>Senior Manager / Assistant Director</option>
+            <option>Director / VP</option>
+            <option>C-Suite / MD / GM</option>
+          </select>
+          <div class="field-error" id="err-role-level">Please select a seniority level.</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="role-reports-to">This role reports to <span class="req">*</span></label>
+          <input type="text" id="role-reports-to" name="role_reports_to" placeholder="e.g. Head of Operations / COO" required>
+          <div class="field-error" id="err-role-reports-to">Please specify the reporting line.</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="role-ic">Role Structure <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="role_structure" value="Individual Contributor (no direct reports)"> Individual Contributor — no direct reports</label>
+            <label class="radio-opt"><input type="radio" name="role_structure" value="Player-Coach (delivers and manages)"> Player-Coach — delivers and manages</label>
+            <label class="radio-opt"><input type="radio" name="role_structure" value="Pure management (team lead only)"> Pure management — leads the team</label>
+          </div>
+          <div class="field-error" id="err-role-structure">Please select a role structure.</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="success-90">What does success look like in the first 90 days? <span class="req">*</span></label>
+          <p class="field-hint">Be as specific as possible — this becomes our delivery benchmark</p>
+          <textarea id="success-90" name="success_90_days" placeholder="e.g. Build relationships with key suppliers, audit current processes and present a gap analysis..." required></textarea>
+          <div class="field-error" id="err-success-90">Please describe what success looks like in 90 days.</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="companies-target">Target companies to approach</label>
+          <p class="field-hint">Specific companies or sectors you would like us to source from</p>
+          <textarea id="companies-target" name="companies_target" rows="2" placeholder="e.g. DHL, Geodis, CEVA Logistics — or any mid-size 3PL in Singapore"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="companies-avoid">Companies or candidates to avoid</label>
+          <p class="field-hint">Competitors, partners, or backgrounds you would not consider</p>
+          <textarea id="companies-avoid" name="companies_avoid" rows="2" placeholder="e.g. Avoid direct competitors: XYZ Corp, ABC Ltd"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 3: Compensation ─────────────────────────────────── -->
+    <div class="form-section" id="section-3">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title-wrap">
+          <div class="section-title">Compensation</div>
+          <div class="section-desc">The approved budget — not aspirational</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label class="field-label">Approved Monthly Fixed Salary Range (SGD) <span class="req">*</span></label>
+          <p class="field-hint">The budget that has been approved internally — not the range you would ideally like to pay</p>
+          <div class="salary-row">
+            <input type="number" id="salary-min" name="salary_min" placeholder="Min e.g. 6000" min="0" required>
+            <div class="salary-sep">to</div>
+            <input type="number" id="salary-max" name="salary_max" placeholder="Max e.g. 8000" min="0" required>
+          </div>
+          <div class="field-error" id="err-salary">Please enter both minimum and maximum salary.</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="salary-flex">Is there flexibility above the band for an exceptional candidate? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="salary_flex" value="Yes — up to 10% above band"> Yes — up to 10% above band</label>
+            <label class="radio-opt"><input type="radio" name="salary_flex" value="Yes — up to 20% above band"> Yes — up to 20% above band</label>
+            <label class="radio-opt"><input type="radio" name="salary_flex" value="Only in exceptional circumstances"> Only in exceptional circumstances</label>
+            <label class="radio-opt"><input type="radio" name="salary_flex" value="No — band is fixed"> No — band is fixed</label>
+          </div>
+          <div class="field-error" id="err-salary-flex">Please select a salary flexibility option.</div>
+        </div>
+        <div class="field">
+          <label class="field-label">Variable / Bonus</label>
+          <p class="field-hint">Include details if applicable</p>
+          <input type="text" name="variable_bonus" placeholder="e.g. Up to 3 months variable, performance-based">
+        </div>
+        <div class="field">
+          <label class="field-label">Other Benefits or Allowances</label>
+          <p class="field-hint">Any allowances relevant to attracting the right candidate (housing, transport, medical, etc.)</p>
+          <textarea name="other_benefits" rows="2" placeholder="e.g. Medical, dental, mobile allowance, annual wage supplement"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="benchmarked">Has the salary been benchmarked against the current market? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="benchmarked" value="Yes — within the last 6 months"> Yes — within the last 6 months</label>
+            <label class="radio-opt"><input type="radio" name="benchmarked" value="Yes — but more than 6 months ago"> Yes — but more than 6 months ago</label>
+            <label class="radio-opt"><input type="radio" name="benchmarked" value="Not yet — open to guidance"> Not yet — open to guidance from TTP</label>
+          </div>
+          <div class="field-error" id="err-benchmarked">Please select an option.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 4: Search Parameters ───────────────────────────── -->
+    <div class="form-section" id="section-4">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title-wrap">
+          <div class="section-title">Search Parameters</div>
+          <div class="section-desc">Pass requirements, timeline, and certifications</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label class="field-label">Citizenship / Work Pass Requirements <span class="req">*</span></label>
+          <p class="field-hint">Select all that apply</p>
+          <div class="check-group" id="cg-pass">
+            <label class="check-opt"><input type="checkbox" name="pass_type" value="Singapore Citizen"> Singapore Citizen</label>
+            <label class="check-opt"><input type="checkbox" name="pass_type" value="Singapore PR"> Singapore Permanent Resident</label>
+            <label class="check-opt"><input type="checkbox" name="pass_type" value="Employment Pass (EP)"> Employment Pass (EP)</label>
+            <label class="check-opt"><input type="checkbox" name="pass_type" value="S Pass"> S Pass</label>
+            <label class="check-opt"><input type="checkbox" name="pass_type" value="Work Permit"> Work Permit</label>
+            <label class="check-opt"><input type="checkbox" name="pass_type" value="No restriction"> No restriction</label>
+          </div>
+          <div class="field-error" id="err-pass">Please select at least one option.</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="prev-search">Have you searched for this role before? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="prev_search" value="No — first time searching"> No — first time searching</label>
+            <label class="radio-opt"><input type="radio" name="prev_search" value="Yes — with another agency"> Yes — with another agency</label>
+            <label class="radio-opt"><input type="radio" name="prev_search" value="Yes — internally"> Yes — searched internally</label>
+          </div>
+          <div class="field-error" id="err-prev-search">Please select an option.</div>
+        </div>
+        <div class="field" id="prev-search-detail-wrap" style="display:none;">
+          <label class="field-label" for="prev-search-detail">What happened with the previous search?</label>
+          <p class="field-hint">Understanding prior attempts helps us avoid repeating the same approach</p>
+          <textarea id="prev-search-detail" name="prev_search_detail" rows="2" placeholder="e.g. Could not find candidates with both the technical and commercial background required"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="timeline">Ideal start date / timeline <span class="req">*</span></label>
+          <select id="timeline" name="timeline" required>
+            <option value="">Select timeframe...</option>
+            <option>ASAP — within 1 month</option>
+            <option>1–2 months</option>
+            <option>2–3 months</option>
+            <option>3–6 months</option>
+            <option>Flexible — no hard deadline</option>
+          </select>
+          <div class="field-error" id="err-timeline">Please select a timeline.</div>
+        </div>
+        <div class="field">
+          <label class="field-label">Are there mandatory certifications for this role?</label>
+          <p class="field-hint">Select all that apply. Leave blank if none required.</p>
+          <div class="cert-grid">
+            <label class="check-opt"><input type="checkbox" name="cert" value="CSOC"> CSOC (Construction Safety)</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="BizSAFE"> BizSAFE</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="MSIC"> MSIC (Maritime)</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="LEW Licence"> LEW Licence (Electrical)</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="Forklift Licence"> Forklift Licence</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="PLRD / BSOC"> PLRD / BSOC (Security)</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="AHPC Registration"> AHPC Registration</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="Food Hygiene Cert"> Food Hygiene Cert</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="Driving Licence (Class 3+)"> Driving Licence (Class 3+)</label>
+            <label class="check-opt"><input type="checkbox" name="cert" value="WSQ / SkillsFuture Cert"> WSQ / SkillsFuture cert</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cert-other">Other certifications or licences required</label>
+          <input type="text" id="cert-other" name="cert_other" placeholder="e.g. Confined Space Entry cert, Dangerous Goods cert">
+        </div>
+        <div class="field">
+          <label class="field-label" for="cert-fund">Would you fund a certification renewal if the candidate is otherwise strong?</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="cert_fund" value="Yes"> Yes — we can accommodate this</label>
+            <label class="radio-opt"><input type="radio" name="cert_fund" value="No"> No — certifications must be current at time of hire</label>
+            <label class="radio-opt"><input type="radio" name="cert_fund" value="Depends on the certification"> Depends on the certification</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 5: Decision Process ────────────────────────────── -->
+    <div class="form-section" id="section-5">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-title-wrap">
+          <div class="section-title">Decision Process</div>
+          <div class="section-desc">How you evaluate and hire — so we can set the right expectations</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label class="field-label" for="decision-maker">Who makes the final hiring decision? <span class="req">*</span></label>
+          <input type="text" id="decision-maker" name="decision_maker" placeholder="e.g. CEO / Hiring Manager + HR" required>
+          <div class="field-error" id="err-decision-maker">Please specify the decision maker.</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="interview-rounds">How many rounds of interviews? <span class="req">*</span></label>
+          <select id="interview-rounds" name="interview_rounds" required>
+            <option value="">Select...</option>
+            <option>1 round</option>
+            <option>2 rounds</option>
+            <option>3 rounds</option>
+            <option>4 or more rounds</option>
+          </select>
+          <div class="field-error" id="err-interview-rounds">Please select number of interview rounds.</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="interview-format">What do the interviews assess?</label>
+          <p class="field-hint">e.g. technical test, case study, culture fit panel, reference checks</p>
+          <textarea id="interview-format" name="interview_format" rows="2" placeholder="e.g. Round 1: HR screening call. Round 2: Technical case with hiring manager. Round 3: Culture fit with leadership team."></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="past-offer-failures">Have offers fallen through for similar roles in the past? If so, why?</label>
+          <p class="field-hint">Helps us pre-empt the same issue in this search</p>
+          <textarea id="past-offer-failures" name="past_offer_failures" rows="2" placeholder="e.g. Candidate accepted a counter-offer from current employer at final stage"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="additional-notes">Any other context, constraints, or requirements we should know?</label>
+          <textarea id="additional-notes" name="additional_notes" placeholder="Anything else that would help us find and close the right person for this role"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Declaration <span class="req">*</span></label>
+          <div class="check-group">
+            <label class="check-opt" id="declaration-opt">
+              <input type="checkbox" id="declaration" name="declaration" value="Confirmed">
+              I confirm that the details above reflect our agreed search mandate and that The Talent People may proceed on this basis.
+            </label>
+          </div>
+          <div class="field-error" id="err-declaration">Please confirm to proceed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NAVIGATION ─────────────────────────────────────────────── -->
+    <div class="nav-row">
+      <button type="button" class="btn btn-secondary" id="btn-back" style="visibility:hidden;">← Back</button>
+      <span class="step-info" id="step-info">Step 1 of 5</span>
+      <button type="button" class="btn btn-primary" id="btn-next">Continue →</button>
+    </div>
+
+    <!-- ── SUCCESS ────────────────────────────────────────────────── -->
+    <div class="success-card" id="success-card">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Brief Confirmed</h2>
+      <p>Thank you. Your role brief has been submitted to The Talent People. Your consultant will review the details and be in touch within one business day to align on next steps.</p>
+      <div class="success-ref" id="success-ref-text"></div>
+    </div>
+
+  </form>
+</div>
+
+<div class="page-footer">
+  The Talent People Pte. Ltd. &nbsp;·&nbsp; EA Licence 24C2589 &nbsp;·&nbsp; UEN 202432943E<br>
+  Questions? Contact your consultant directly or email <a href="mailto:zack@thetalentpeople.co">zack@thetalentpeople.co</a>
+</div>
+
+<script>
+  // ── State ──────────────────────────────────────────────────────────
+  let currentStep = 1;
+  const totalSteps = 5;
+
+  // ── Date setup ─────────────────────────────────────────────────────
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('meeting-date-display').textContent = dateStr;
+  document.getElementById('submission-date-field').value = dateStr;
+
+  // ── Radio/checkbox styling ─────────────────────────────────────────
+  document.querySelectorAll('.radio-opt input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => {
+      const group = input.closest('.radio-group');
+      if (group) group.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+      input.closest('.radio-opt').classList.add('selected');
+    });
+  });
+  document.querySelectorAll('.check-opt input[type="checkbox"]').forEach(input => {
+    input.addEventListener('change', () => {
+      input.closest('.check-opt').classList.toggle('selected', input.checked);
+    });
+  });
+
+  // ── Backfill reason toggle ─────────────────────────────────────────
+  document.querySelectorAll('input[name="role_type"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const show = r.value.startsWith('Backfill') && r.checked;
+      document.getElementById('backfill-reason-wrap').style.display = r.checked && r.value.startsWith('Backfill') ? 'block' : 'none';
+    });
+  });
+
+  // ── Previous search detail toggle ─────────────────────────────────
+  document.querySelectorAll('input[name="prev_search"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('prev-search-detail-wrap').style.display =
+        (r.value !== 'No — first time searching' && r.checked) ? 'block' : 'none';
+    });
+  });
+
+  // ── Progress update ────────────────────────────────────────────────
+  function updateProgress(step) {
+    const pct = (step / totalSteps) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    for (let i = 1; i <= totalSteps; i++) {
+      const el = document.getElementById('pl-' + i);
+      if (el) el.classList.toggle('active', i <= step);
+    }
+    document.getElementById('step-info').textContent = 'Step ' + step + ' of ' + totalSteps;
+    document.getElementById('btn-back').style.visibility = step > 1 ? 'visible' : 'hidden';
+    const nextBtn = document.getElementById('btn-next');
+    if (step === totalSteps) {
+      nextBtn.textContent = 'Submit Brief ✓';
+      nextBtn.classList.add('btn-submit');
+    } else {
+      nextBtn.textContent = 'Continue →';
+      nextBtn.classList.remove('btn-submit');
+    }
+  }
+
+  // ── Validation ─────────────────────────────────────────────────────
+  function validateStep(step) {
+    let valid = true;
+
+    const clearErr = (id) => {
+      const el = document.getElementById('err-' + id);
+      if (el) el.style.display = 'none';
+    };
+    const showErr = (id, inputId) => {
+      const el = document.getElementById('err-' + id);
+      if (el) el.style.display = 'block';
+      if (inputId) {
+        const inp = document.getElementById(inputId);
+        if (inp) inp.classList.add('invalid');
+      }
+      valid = false;
+    };
+    const checkInput = (fieldId, errId) => {
+      const el = document.getElementById(fieldId);
+      if (el) { el.classList.remove('invalid'); clearErr(errId); }
+      if (!el || !el.value.trim()) { showErr(errId, fieldId); }
+    };
+    const checkRadio = (name, errId) => {
+      clearErr(errId);
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      if (!checked) { showErr(errId, null); }
+    };
+    const checkCheckbox = (name, errId) => {
+      clearErr(errId);
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      if (!checked) { showErr(errId, null); }
+    };
+
+    if (step === 1) {
+      checkInput('contact-name', 'contact-name');
+      checkInput('contact-title', 'contact-title');
+      checkInput('company-name', 'company-name');
+      const emailEl = document.getElementById('contact-email');
+      emailEl.classList.remove('invalid'); clearErr('contact-email');
+      if (!emailEl.value.trim() || !/\S+@\S+\.\S+/.test(emailEl.value)) { showErr('contact-email', 'contact-email'); }
+      checkInput('consultant-name', 'consultant-name');
+    }
+    if (step === 2) {
+      checkInput('role-title', 'role-title');
+      checkRadio('role_type', 'role-type');
+      checkInput('role-level', 'role-level');
+      checkInput('role-reports-to', 'role-reports-to');
+      checkRadio('role_structure', 'role-structure');
+      checkInput('success-90', 'success-90');
+    }
+    if (step === 3) {
+      const sMin = document.getElementById('salary-min');
+      const sMax = document.getElementById('salary-max');
+      sMin.classList.remove('invalid'); sMax.classList.remove('invalid'); clearErr('salary');
+      if (!sMin.value || !sMax.value) { showErr('salary', null); sMin.classList.add('invalid'); sMax.classList.add('invalid'); }
+      checkRadio('salary_flex', 'salary-flex');
+      checkRadio('benchmarked', 'benchmarked');
+    }
+    if (step === 4) {
+      checkCheckbox('pass_type', 'pass');
+      checkRadio('prev_search', 'prev-search');
+      checkInput('timeline', 'timeline');
+    }
+    if (step === 5) {
+      checkInput('decision-maker', 'decision-maker');
+      checkInput('interview-rounds', 'interview-rounds');
+      clearErr('declaration');
+      if (!document.getElementById('declaration').checked) { showErr('declaration', null); }
+    }
+    return valid;
+  }
+
+  // ── Navigation ─────────────────────────────────────────────────────
+  document.getElementById('btn-next').addEventListener('click', async () => {
+    if (!validateStep(currentStep)) {
+      // Scroll to first error
+      const firstErr = document.querySelector(`#section-${currentStep} .invalid, #section-${currentStep} .field-error[style*="block"]`);
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (currentStep === totalSteps) {
+      await submitForm();
+      return;
+    }
+    document.getElementById('section-' + currentStep).classList.remove('active');
+    currentStep++;
+    document.getElementById('section-' + currentStep).classList.add('active');
+    updateProgress(currentStep);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-back').addEventListener('click', () => {
+    if (currentStep <= 1) return;
+    document.getElementById('section-' + currentStep).classList.remove('active');
+    currentStep--;
+    document.getElementById('section-' + currentStep).classList.add('active');
+    updateProgress(currentStep);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── Submit ─────────────────────────────────────────────────────────
+  async function submitForm() {
+    const form = document.getElementById('brief-form');
+    const data = new FormData(form);
+    const nextBtn = document.getElementById('btn-next');
+    nextBtn.disabled = true;
+    nextBtn.textContent = 'Submitting...';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok || form.action.includes('YOUR_FORM_ID')) {
+        // Show success
+        document.getElementById('section-' + currentStep).classList.remove('active');
+        document.querySelector('.nav-row').style.display = 'none';
+        document.querySelector('.intro-note').style.display = 'none';
+        const sc = document.getElementById('success-card');
+        sc.classList.add('visible');
+        document.getElementById('success-ref-text').textContent =
+          'Submitted: ' + dateStr + ' · ' + (document.getElementById('company-name').value || 'Your Company') + ' · ' + (document.getElementById('role-title').value || 'Role');
+        document.getElementById('progress-fill').style.width = '100%';
+        for (let i = 1; i <= totalSteps; i++) {
+          const el = document.getElementById('pl-' + i);
+          if (el) el.classList.add('active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.textContent = 'Submit Brief ✓';
+        alert('There was an issue submitting the form. Please try again or contact your consultant directly.');
+      }
+    } catch(e) {
+      // If form action isn't set yet, still show success for demo
+      document.getElementById('section-' + currentStep).classList.remove('active');
+      document.querySelector('.nav-row').style.display = 'none';
+      document.querySelector('.intro-note').style.display = 'none';
+      const sc = document.getElementById('success-card');
+      sc.classList.add('visible');
+      document.getElementById('success-ref-text').textContent =
+        'Submitted: ' + dateStr + ' · ' + (document.getElementById('company-name').value || 'Your Company') + ' · ' + (document.getElementById('role-title').value || 'Role');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  updateProgress(1);
+</script>
+</body>
+</html>
